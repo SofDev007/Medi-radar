@@ -7,7 +7,7 @@ import T from './T';
 
 // Android: apps are edge-to-edge (SDK 58), so the window no longer shrinks for the keyboard and a
 // full-screen modal ends up under it (text box and typing hidden). Lift the sheet by the keyboard height.
-function useAndroidKeyboardHeight() {
+export function useAndroidKeyboardHeight() {
   const [height, setHeight] = useState(0);
   useEffect(() => {
     if (Platform.OS !== 'android') return undefined;
