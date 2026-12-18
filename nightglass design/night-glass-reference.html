@@ -1,0 +1,286 @@
+<!doctype html><html><head><meta charset="utf-8"><title>MediRadar · Night Glass reference (open in a browser, it loops)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box;animation-fill-mode:both}
+.stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+.abs{position:absolute}
+
+/* Stage title */
+.title{position:absolute;left:64px;top:46px;z-index:5}
+.kicker{font:600 14px/1 'JetBrains Mono';letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+.headline{margin-top:12px;font-size:58px;line-height:.95;letter-spacing:-.02em}
+.sub{margin-top:12px;font-size:19px;line-height:1.35;max-width:820px;opacity:.75}
+.title > *{animation:titleIn .9s cubic-bezier(.16,1,.3,1)}
+.title > :nth-child(2){animation-delay:.12s}
+.title > :nth-child(3){animation-delay:.24s}
+@keyframes titleIn{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+.title .kicker{animation-name:titleInK}
+@keyframes titleInK{from{opacity:0;transform:translateY(24px)}to{opacity:.7;transform:none}}
+.title .sub{animation-name:titleInS}
+@keyframes titleInS{from{opacity:0;transform:translateY(24px)}to{opacity:.75;transform:none}}
+
+/* Devices */
+.admin{position:absolute;left:60px;top:214px;width:1080px;height:700px;border-radius:16px;overflow:hidden;
+  animation:rise 1s cubic-bezier(.16,1,.3,1) .35s, bob 7s ease-in-out 1.35s infinite}
+.bar{height:34px;display:flex;align-items:center;gap:8px;padding:0 14px;position:relative;z-index:20}
+.bar i{width:11px;height:11px;border-radius:50%;display:block}
+.bar .url{margin-left:18px;height:20px;border-radius:6px;flex:0 0 360px;font:400 11px/20px 'JetBrains Mono';padding:0 10px}
+.phone{position:absolute;width:322px;height:670px;border-radius:50px;padding:10px;background:#0c0d12;
+  box-shadow:0 0 0 1.5px #2a2c35 inset,0 40px 80px -20px rgba(10,15,30,.45),0 18px 30px -18px rgba(10,15,30,.5)}
+.phone .screen{width:100%;height:100%;border-radius:40px;overflow:hidden;position:relative}
+.phone .notch{position:absolute;top:10px;left:50%;margin-left:-48px;width:96px;height:27px;border-radius:20px;background:#000;z-index:60}
+.p1{left:1186px;top:196px;--r:-3deg;animation:rise 1s cubic-bezier(.16,1,.3,1) .55s, bob 6s ease-in-out 1.55s infinite}
+.p2{left:1548px;top:246px;--r:3deg;animation:rise 1s cubic-bezier(.16,1,.3,1) .75s, bob 6.5s ease-in-out 2.2s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(110px) rotate(var(--r,0deg)) scale(.94)}to{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.status{position:absolute;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0;font:600 13px 'Space Grotesk';z-index:55}
+
+.label{position:absolute;font:600 13px/1 'JetBrains Mono';letter-spacing:.2em;text-transform:uppercase;animation:titleInK .8s cubic-bezier(.16,1,.3,1) 1.2s}
+.label b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px;vertical-align:1px}
+.l-admin{left:64px;top:944px}.l-p1{left:1206px;top:900px}.l-p2{left:1566px;top:950px}
+
+.fader{position:absolute;inset:0;background:#000;z-index:999;pointer-events:none;animation:fade 14s linear}
+@keyframes fade{0%{opacity:1}3%{opacity:0}96.5%{opacity:0}100%{opacity:1}}
+</style>
+<style>
+:root{--cy:#3EE6FF;--vi:#8B7CFF;--li:#B6FF5C;--pk:#FF6BD6;--al:#FF4D6D;--glass:rgba(22,30,52,.55);--gb:rgba(255,255,255,.13)}
+body{font-family:'Space Grotesk';color:#EAF0FF}
+.stage{background:#04060C}
+.aur{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.a1{width:700px;height:500px;left:-120px;top:-160px;background:#2B3BFF;animation:drift1 14s ease-in-out infinite}
+.a2{width:600px;height:500px;right:-100px;top:280px;background:#7A2BFF;animation:drift2 14s ease-in-out infinite}
+.a3{width:520px;height:380px;left:640px;bottom:-200px;background:#0FB5C9;opacity:.4;animation:drift1 14s ease-in-out -5s infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(120px,60px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-140px,-50px)}}
+.headline{font-weight:700;font-size:62px;letter-spacing:-.035em}
+.headline em{font-style:normal;background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;color:transparent}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--gb);border-radius:18px;box-shadow:0 20px 40px -18px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+.admin{background:#0A0F1C;box-shadow:0 60px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1)}
+.bar{background:#0E1424}.bar i{background:#2A3350}.bar .url{background:#151C30;color:#7D89AA}
+#amap{position:absolute;left:0;top:34px}
+.dock{position:absolute;left:16px;top:60px;width:56px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:28px;z-index:5}
+.dock div{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:16px;color:#9AA6C7;position:relative;z-index:1}
+.dock .hl{position:absolute;left:9px;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--cy),var(--vi));z-index:0;box-shadow:0 0 18px rgba(62,230,255,.5)}
+.kpis{position:absolute;left:90px;top:56px;display:flex;gap:12px;z-index:5}
+.kpi{width:170px;height:96px;padding:12px 14px;position:relative;overflow:hidden}
+.kpi .k{font:500 11px 'JetBrains Mono';letter-spacing:.12em;color:#8B97B8;text-transform:uppercase}
+.kpi .v{font-weight:700;font-size:32px;letter-spacing:-.03em;margin-top:4px}
+.kpi svg{position:absolute;right:10px;bottom:10px}
+.feed{position:absolute;right:16px;top:56px;width:290px;height:420px;z-index:5;padding:14px;overflow:hidden}
+.feed h5{margin:0 0 10px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.live{font:600 11px 'JetBrains Mono';color:var(--li);letter-spacing:.1em}
+.live::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--li);margin-right:6px;box-shadow:0 0 8px var(--li);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.fi{position:absolute;left:14px;right:14px;height:58px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);padding:9px 12px 0 46px;font-size:13px}
+.fi .dot{position:absolute;left:12px;top:14px;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font:700 11px 'JetBrains Mono';color:#04060C}
+.fi small{display:block;color:#8B97B8;font:400 11px 'JetBrains Mono';margin-top:3px}
+.scrub{position:absolute;left:90px;right:322px;bottom:16px;height:52px;z-index:5;display:flex;align-items:center;padding:0 16px;gap:14px;font-size:13px}
+.track{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.1);position:relative}
+.track .f{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,var(--vi),var(--cy))}
+.track .ph{position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--cy);margin-left:-8px}
+.track .ev{position:absolute;top:-3px;width:4px;height:12px;border-radius:2px}
+.toast{position:absolute;left:90px;bottom:84px;width:380px;padding:14px 16px;z-index:8;border-color:rgba(255,77,109,.6);background:rgba(60,10,22,.6);opacity:0}
+.toast b{color:var(--al);font:700 12px 'JetBrains Mono';letter-spacing:.14em}
+.rad{position:absolute;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:11px;z-index:7;margin:-26px 0 0 -26px;opacity:0}
+/* passenger */
+.s1,.s2{background:#070B16}
+.island{position:absolute;top:10px;left:50%;height:27px;width:96px;margin-left:-48px;background:#000;border-radius:20px;z-index:70;overflow:hidden;color:#fff}
+.island .in{position:absolute;inset:0;padding:12px 16px;opacity:0}
+.psearch{position:absolute;top:100px;left:14px;right:14px;height:46px;border-radius:23px;display:flex;align-items:center;padding:0 16px;gap:10px;font-size:14px;color:#9AA6C7;z-index:20}
+.chip{position:absolute;padding:5px 10px;border-radius:12px;font:600 12px 'Space Grotesk';white-space:nowrap;z-index:12;transform:translate(-50%,-140%)}
+.chip::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:rgba(22,30,52,.8)}
+.car{position:absolute;left:0;bottom:24px;height:150px;display:flex;gap:12px;padding-left:36px;z-index:20}
+.card{width:230px;height:150px;padding:14px;flex:0 0 auto;transform-origin:center bottom}
+.card .r{display:inline-grid;place-items:center;min-width:34px;height:26px;border-radius:8px;font-weight:700;font-size:14px;color:#04060C;padding:0 8px}
+.card .big{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:12px}
+.card .big small{font-size:15px;color:#9AA6C7;letter-spacing:0}
+.card .meta{font:400 11px 'JetBrains Mono';color:#8B97B8;margin-top:8px}
+.fabs{position:absolute;right:14px;top:300px;display:flex;flex-direction:column;gap:10px;z-index:20}
+.fabs div{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:15px}
+/* driver */
+.dtop{position:absolute;top:58px;left:16px;right:16px;height:40px;border-radius:20px;display:flex;align-items:center;padding:0 14px;gap:8px;font-size:13px;z-index:5}
+.rec{margin-left:auto;font:600 11px 'JetBrains Mono';color:var(--al)}
+.ringw{position:absolute;left:41px;top:122px;width:220px;height:220px}
+.ringc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ringc .d{font-size:50px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.ringc .d small{font-size:18px;color:#9AA6C7}
+.ringc .s{font-size:13px;color:#9AA6C7;margin-top:6px;max-width:150px}
+.ringc .ok{position:absolute;font-size:30px;font-weight:700;color:var(--li);opacity:0}
+.part{position:absolute;left:110px;top:110px;width:8px;height:8px;border-radius:50%;margin:-4px}
+.dchips{position:absolute;top:360px;left:16px;right:16px;display:flex;gap:8px}
+.dchips div{flex:1;height:58px;border-radius:14px;padding:8px 10px;font-size:11px;color:#8B97B8;font-family:'JetBrains Mono'}
+.dchips b{display:block;white-space:nowrap;font:700 16px 'Space Grotesk';color:#EAF0FF;margin-top:2px}
+.turn{position:absolute;top:432px;left:16px;right:16px;height:70px;border-radius:16px;display:flex;align-items:center;gap:14px;padding:0 14px}
+.turn .ar{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--cy),var(--vi));display:grid;place-items:center;font-size:24px;color:#04060C;font-weight:700}
+.dbot{position:absolute;bottom:22px;left:16px;right:16px;display:flex;gap:10px}
+.dbot div{height:60px;border-radius:18px;display:grid;place-items:center;font-weight:700;font-size:15px}
+.label{color:#C9D3F0}
+</style></head><body><div class="stage">
+<div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div>
+<div class="title"><div class="kicker">MediRadar · Concept 02 / 04</div><div class="headline">Night <em>Glass</em></div>
+<div class="sub">A dark control-room map with frosted panels floating over neon routes — buses leave light trails, ETAs ride on the markers, and alerts pull the camera in.</div></div>
+
+<div class="admin">
+  <div class="bar"><i></i><i></i><i></i><div class="url">ops.mediradar.in/fleet</div></div>
+  <svg id="amap" width="1080" height="666" viewBox="0 0 1080 666">
+    <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+      <radialGradient id="vg"><stop offset=".6" stop-color="#0A0F1C" stop-opacity="0"/><stop offset="1" stop-color="#05070D" stop-opacity=".85"/></radialGradient></defs>
+    <g id="cam">
+    <g stroke="#131A2C" fill="none" stroke-linecap="round"><path stroke-width="14" d="M-50 520 Q300 420 560 470 T1150 380M180 -20 Q260 300 200 700M-40 140 L1120 230"/>
+      <path stroke-width="5" d="M0 60H1080M0 300H1080M0 610H1080M100 0V666M340 0V666M610 0V666M860 0V666M0 420L700 0M400 666L1080 120"/><path stroke-width="2" stroke="#10172A" d="M0 30H1080M0 90H1080M0 160H1080M0 200H1080M0 260H1080M0 360H1080M0 470H1080M0 540H1080M50 0V666M150 0V666M240 0V666M420 0V666M500 0V666M700 0V666M780 0V666M940 0V666M1010 0V666"/></g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g filter="url(#glow)" opacity=".75" stroke-width="7"><use href="#g1"/><use href="#g2"/><use href="#g3"/><use href="#g4"/></g>
+      <path id="g1" d="M120 600 C200 480 260 420 380 380 S560 260 640 220 S860 120 1000 110" stroke="#3EE6FF" stroke-width="3.5"/>
+      <path id="g2" d="M60 200 C220 230 300 300 420 330 S640 420 760 470 S960 560 1060 560" stroke="#8B7CFF" stroke-width="3.5"/>
+      <path id="g3" d="M300 40 C340 160 420 220 520 280 S600 460 660 640" stroke="#B6FF5C" stroke-width="3.5"/>
+      <path id="g4" d="M100 420 C260 400 360 470 520 440 S760 300 1000 330" stroke="#FF6BD6" stroke-width="3.5"/>
+      <g stroke="#fff" stroke-width="2" stroke-dasharray="2 18" opacity=".7" style="animation:flow 1.2s linear infinite"><use href="#g1"/><use href="#g2"/><use href="#g3"/><use href="#g4"/></g></g>
+    <g id="trails"></g><g id="ripple"></g><g id="abus"></g></g>
+    <rect width="1080" height="666" fill="url(#vg)"/>
+  </svg>
+  <style>@keyframes flow{to{stroke-dashoffset:-40}}</style>
+  <div class="dock glass" style="top:90px"><span class="hl" id="hl"></span><div>◎</div><div>▦</div><div>⚠</div><div>⌁</div><div>☺</div><div>⚙</div></div>
+  <div class="kpis"><div class="kpi glass"><div class="k">Buses live</div><div class="v" id="k1">0</div><svg width="70" height="30"><path class="spark" d="M0 24 L10 20 L20 22 L30 14 L40 16 L50 8 L60 10 L70 4" fill="none" stroke="#3EE6FF" stroke-width="2"/></svg></div>
+    <div class="kpi glass"><div class="k">On time</div><div class="v" id="k2">0%</div><svg width="70" height="30"><path class="spark" d="M0 18 L10 14 L20 16 L30 10 L40 12 L50 6 L60 9 L70 5" fill="none" stroke="#B6FF5C" stroke-width="2"/></svg></div>
+    <div class="kpi glass"><div class="k">Avg delay</div><div class="v" id="k3">0.0<small style="font-size:15px;color:#8B97B8"> min</small></div><svg width="70" height="30"><path class="spark" d="M0 6 L10 10 L20 8 L30 16 L40 12 L50 20 L60 18 L70 24" fill="none" stroke="#FF6BD6" stroke-width="2"/></svg></div></div>
+  <div class="feed glass" id="feed"><h5>Live feed <span class="live">streaming</span></h5></div>
+  <div class="toast glass" id="toast"><b>● PASSENGER SOS · 00:0<span id="tt">0</span></b><div style="font-size:17px;font-weight:700;margin-top:6px">Bus 12 · near Sector 22 Market</div><div style="font-size:13px;color:#C9A6B0;margin-top:2px">Held 2 s · location trail streaming · driver notified</div></div>
+  <div class="rad glass" id="rd1" style="background:rgba(255,77,109,.85);border-color:transparent">CALL</div><div class="rad glass" id="rd2">112</div><div class="rad glass" id="rd3">TRAIL</div>
+  <div class="scrub glass"><span style="font-family:'JetBrains Mono';font-size:11px;color:#8B97B8;letter-spacing:.1em">REPLAY</span><span>−15 min</span><div class="track"><div class="f" id="tf"></div><div class="ev" style="left:30%;background:var(--li)"></div><div class="ev" style="left:62%;background:var(--pk)"></div><div class="ev" id="evs" style="left:96%;background:var(--al);opacity:0"></div><div class="ph" id="ph"></div></div><span style="color:var(--li)">LIVE</span></div>
+</div>
+
+<div class="phone p1"><div class="screen s1"><div class="island" id="isl"><div class="in" id="isin">
+    <div style="display:flex;align-items:center;gap:10px"><span style="background:#3EE6FF;color:#04060C;border-radius:8px;padding:3px 8px;font-weight:700;font-size:13px">12</span><div style="font-size:13px;line-height:1.2"><div style="color:#9AA6C7;font-size:11px">Arriving at Sector 22</div><b>Sukhna Lake bus</b></div><div style="margin-left:auto;font-size:28px;font-weight:700;letter-spacing:-.04em" id="ism">4<small style="font-size:12px;color:#9AA6C7"> min</small></div></div>
+    <div style="margin-top:10px;height:5px;border-radius:3px;background:rgba(255,255,255,.12)"><div id="isp" style="height:100%;width:30%;border-radius:3px;background:linear-gradient(90deg,#8B7CFF,#3EE6FF)"></div></div></div></div>
+  <div class="status" style="color:#EAF0FF"><span>9:41</span><span>●●● 5G</span></div>
+  <svg class="abs" style="left:0;top:0" width="302" height="650" viewBox="0 0 302 650">
+    <g stroke="#121A2E" fill="none"><path stroke-width="12" d="M-20 470 Q150 400 330 440M90 -10 Q130 300 60 660"/><path stroke-width="4" d="M0 200H302M0 330H302M0 560H302M200 0V650M260 0V650"/></g>
+    <path id="pr1" d="M-10 250 C80 260 120 330 170 380 S260 420 320 480" fill="none" stroke="#3EE6FF" stroke-width="4" stroke-linecap="round"/>
+    <path id="pr2" d="M40 660 C60 520 120 420 210 330 S280 200 320 170" fill="none" stroke="#8B7CFF" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-10 250 C80 260 120 330 170 380 S260 420 320 480" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 14" style="animation:flow 1.2s linear infinite" opacity=".7"/>
+    <circle cx="200" cy="398" r="22" fill="rgba(62,230,255,.15)" style="transform-origin:200px 398px;animation:pl 2s ease-out infinite"/>
+    <circle cx="200" cy="398" r="7" fill="#fff" stroke="#3EE6FF" stroke-width="3"/>
+    <g id="pb1"><circle r="12" fill="#3EE6FF" opacity=".3"/><circle r="7" fill="#3EE6FF"/><circle r="3" fill="#fff"/></g>
+    <g id="pb2"><circle r="12" fill="#8B7CFF" opacity=".3"/><circle r="7" fill="#8B7CFF"/><circle r="3" fill="#fff"/></g>
+  </svg>
+  <style>@keyframes pl{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}</style>
+  <div class="chip glass" id="c1">12 · <b style="color:#3EE6FF">4 min</b></div><div class="chip glass" id="c2">7 · <b style="color:#8B7CFF">9 min</b></div>
+  <div class="psearch glass">⌕ Search a place or stop</div>
+  <div class="fabs"><div class="glass">◎</div><div class="glass">≋</div><div class="glass" style="background:rgba(255,77,109,.8);font-weight:700;font-size:11px">SOS</div></div>
+  <div class="car" id="car">
+    <div class="card glass"><span class="r" style="background:#3EE6FF">12</span> <span style="font-size:13px;color:#9AA6C7">→ Sukhna Lake</span><div class="big">4<small> min</small></div><div class="meta">ON TIME · ₹15 · SEATS ●●○</div></div>
+    <div class="card glass"><span class="r" style="background:#8B7CFF">7</span> <span style="font-size:13px;color:#9AA6C7">→ Sector 17</span><div class="big">9<small> min</small></div><div class="meta">+2 LATE · ₹10 · SEATS ●○○</div></div>
+    <div class="card glass"><span class="r" style="background:#B6FF5C">🚶+3</span> <span style="font-size:13px;color:#9AA6C7">1 transfer</span><div class="big">16<small> min</small></div><div class="meta">WALK 400 M · ₹20</div></div>
+  </div>
+</div></div>
+
+<div class="phone p2"><div class="screen s2"><div class="notch"></div><div class="status" style="color:#EAF0FF"><span>9:41</span><span>●●● 4G</span></div>
+  <div class="aur" style="width:300px;height:300px;left:0;top:120px;background:#2B3BFF;opacity:.35;filter:blur(70px)"></div>
+  <div class="dtop glass"><span style="background:#3EE6FF;color:#04060C;border-radius:8px;padding:2px 8px;font-weight:700">12</span>Trip 3 of 8<span class="rec">● LIVE GPS</span></div>
+  <div class="ringw"><svg width="220" height="220" viewBox="0 0 220 220"><defs><linearGradient id="rg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8B7CFF"/><stop offset="1" stop-color="#B6FF5C"/></linearGradient></defs>
+      <circle cx="110" cy="110" r="96" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/>
+      <circle id="ring" cx="110" cy="110" r="96" fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 110 110)" stroke-dasharray="603" stroke-dashoffset="603"/>
+      <circle id="ringg" cx="110" cy="110" r="96" fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 110 110)" stroke-dasharray="603" stroke-dashoffset="603" filter="url(#glow2)" opacity=".7"/>
+      <defs><filter id="glow2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter></defs></svg>
+    <div class="ringc"><div id="rcm"><div class="d"><span id="dd">380</span><small id="du"> m</small></div><div class="s" id="dn">to Sector 22 Market</div></div><div class="ok" id="ok">Arrived ✓</div></div>
+    <div id="parts"></div></div>
+  <div class="dchips"><div class="glass">SPEED<b id="spd">32</b></div><div class="glass">STATUS<b style="color:#B6FF5C">On time</b></div><div class="glass">STOP<b id="stp">4/14</b></div></div>
+  <div class="turn glass"><div class="ar">↱</div><div><div style="font-size:16px;font-weight:700">Turn right</div><div style="font-size:12px;color:#9AA6C7">onto Madhya Marg · 120 m</div></div></div>
+  <div class="dbot"><div class="glass" style="flex:1">⚠ Report</div><div class="glass" style="flex:1;background:rgba(255,77,109,.8);border-color:transparent">Hold · SOS</div></div>
+</div></div>
+
+<div class="label l-admin"><b style="background:#3EE6FF;box-shadow:0 0 10px #3EE6FF"></b>Admin panel · control room</div>
+<div class="label l-p1"><b style="background:#8B7CFF;box-shadow:0 0 10px #8B7CFF"></b>Passenger app</div>
+<div class="label l-p2"><b style="background:#B6FF5C;box-shadow:0 0 10px #B6FF5C"></b>Driver app · HUD</div>
+<div class="fader"></div></div>
+<script>const DUR = 14;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eo5 = x => 1 - Math.pow(1 - x, 5);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const spring = x => x >= 1 ? 1 : 1 - Math.exp(-6 * x) * Math.cos(12 * x);
+const lerp = (a, b, x) => a + (b - a) * x;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function along(path, f) {
+  const L = path.getTotalLength(), l = clamp(f) * L;
+  const p = path.getPointAtLength(l), q = path.getPointAtLength(Math.min(L, l + 2)), o = path.getPointAtLength(Math.max(0, l - 2));
+  return { x: p.x, y: p.y, a: Math.atan2(q.y - o.y, q.x - o.x) * 180 / Math.PI };
+}
+const pingpong = x => { x = ((x % 2) + 2) % 2; return x < 1 ? x : 2 - x; };
+
+window.__seek = (t) => {
+  document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; });
+  if (window.tick) window.tick(t);
+};
+// Live preview in a normal browser: loop the timeline.
+window.addEventListener('load', () => {
+  if (navigator.webdriver) return;
+  const s = performance.now();
+  const loop = () => { window.__seek(((performance.now() - s) / 1000) % DUR); requestAnimationFrame(loop); };
+  document.fonts.ready.then(loop);
+});
+</script>
+<script>
+const NS='http://www.w3.org/2000/svg';const el=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const COL={g1:'#3EE6FF',g2:'#8B7CFF',g3:'#B6FF5C',g4:'#FF6BD6'};
+const AB=[{r:'g1',o:.1,s:.035},{r:'g1',o:.6,s:.03},{r:'g2',o:.2,s:.04},{r:'g2',o:.7,s:.03},{r:'g3',o:.15,s:.045},{r:'g4',o:.35,s:.035},{r:'g4',o:.8,s:.025}];
+AB.forEach(b=>{b.tr=[];for(let i=0;i<14;i++)b.tr.push(el('circle',{r:4,fill:COL[b.r]},$('#trails')));const g=el('g',{},$('#abus'));
+  b.ring=el('circle',{r:10,fill:'none',stroke:COL[b.r],'stroke-width':1.5},g);el('circle',{r:7,fill:COL[b.r]},g);el('circle',{r:3,fill:'#fff'},g);b.g=g});
+const rip=[0,1,2].map(()=>el('circle',{r:10,fill:'none',stroke:'#FF4D6D','stroke-width':2.5},$('#ripple')));
+const FEED=[['12','#3EE6FF','Bus 12 reached Sector 17 Plaza','14:31:02 · on time'],['7','#8B7CFF','Driver Rakesh started trip 4','14:31:20 · Route 7'],['3','#B6FF5C','Bus 3 back on route','14:31:41 · was +160 m off'],['21','#FF6BD6','Signal restored · Bus 21','14:31:58 · gap 64 s'],['!','#FF4D6D','Passenger SOS on Bus 12','14:32:10 · priority 1'],['7','#8B7CFF','Bus 7 delayed +4 min','14:32:31 · traffic, Tribune Chowk']];
+FEED.forEach(f=>{const d=document.createElement('div');d.className='fi';d.innerHTML=`<div class="dot" style="background:${f[1]}">${f[0]}</div>${f[2]}<small>${f[3]}</small>`;$('#feed').appendChild(d);f.el=d});
+for(let i=0;i<18;i++){const d=document.createElement('div');d.className='part';d.style.background=i%2?'#B6FF5C':'#3EE6FF';$('#parts').appendChild(d)}
+function tick(t){
+  // camera zoom to SOS bus
+  const z=eio(prog(t,8.6,9.8))*(1-eio(prog(t,12.2,13.3)));
+  const sb=AB[0];const fs=pingpong(sb.o+t*sb.s);const sp=along($('#g1'),fs);
+  const sc=1+.7*z;const tx=lerp(sp.x,540,z)-sc*sp.x,ty=lerp(sp.y,333,z)-sc*sp.y;$('#cam').setAttribute('transform',`translate(${tx},${ty}) scale(${sc})`);
+  AB.forEach((b,i)=>{const path=$('#'+b.r);const f=pingpong(b.o+t*b.s);const p=along(path,f);b.g.setAttribute('transform',`translate(${p.x},${p.y})`);
+    const dir=Math.floor((b.o+t*b.s))%2?-1:1;
+    b.tr.forEach((c,j)=>{const q=along(path,pingpong(b.o+(t-(j+1)*.09)*b.s));c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);c.setAttribute('r',5-j*.3);c.setAttribute('opacity',.5*(1-j/14))});
+    const ph=((t+i*.3)%1.6)/1.6;b.ring.setAttribute('r',8+ph*14);b.ring.setAttribute('opacity',1-ph);
+    if(i==0){b.g.querySelectorAll('circle')[1].setAttribute('fill',t>8.2?'#FF4D6D':COL[b.r])}});
+  rip.forEach((c,j)=>{const ph=((t-8.2+j*.5)%1.5)/1.5;c.setAttribute('cx',sp.x);c.setAttribute('cy',sp.y);c.setAttribute('r',10+ph*60);c.setAttribute('opacity',t>8.2?(1-ph):0)});
+  // KPIs
+  const kp=eo(prog(t,1.3,3.2));$('#k1').textContent=Math.round(42*kp);$('#k2').textContent=(91.4*kp).toFixed(1)+'%';$('#k3').firstChild.textContent=(2.4*kp).toFixed(1);
+  $$('.spark').forEach((s,i)=>{const L=90;s.style.strokeDasharray=L;s.style.strokeDashoffset=L*(1-eo(prog(t,1.6+i*.2,3.4+i*.2)))});
+  $$('.kpi').forEach((k,i)=>{const p=eo5(prog(t,1+i*.12,1.8+i*.12));k.style.transform=`translateY(${(1-p)*-30}px)`;k.style.opacity=p});
+  $('#hl').style.top=(10+46*(t>9?2:0)+46*eio(prog(t,8.8,9.2))*0)+'px';$('#hl').style.top=(10+92*eio(prog(t,8.8,9.3))-92*eio(prog(t,12.4,12.9)))+'px';
+  // feed
+  FEED.forEach((f,i)=>{const at=1.6+i*1.45;const p=eo5(prog(t,at,at+.6));const after=FEED.filter((g,j)=>j>i&&t>1.6+j*1.45).length;
+    const y=40+after*66;f.el.style.top=y+'px';f.el.style.transform=`translateX(${(1-p)*320}px)`;f.el.style.opacity=p*(after>4?0:1);
+    if(i==4){f.el.style.borderColor=t>at?`rgba(255,77,109,${.4+.4*Math.sin(t*8)})`:'';f.el.style.background='rgba(255,77,109,.12)'}});
+  // toast + radial
+  const tp=prog(t,8.2,8.8);$('#toast').style.opacity=tp>0?1-prog(t,12.4,12.9):0;$('#toast').style.transform=`translateY(${(1-spring(tp))*90}px) scale(${lerp(.9,1,eo(tp))})`;$('#tt').textContent=Math.max(0,Math.floor(t-8.2));
+  ['#rd1','#rd2','#rd3'].forEach((id,i)=>{const p=prog(t,9.6+i*.12,10.2+i*.12)*(1-prog(t,12.2,12.6));const a=(-150+i*55)*Math.PI/180;const R=84*back(p);
+    const e=$(id);e.style.left=(540+Math.cos(a)*R)+'px';e.style.top=(367+Math.sin(a)*R)+'px';e.style.opacity=p>0?Math.min(1,p*2):0;e.style.transform=`scale(${lerp(.3,1,eo(p))})`});
+  // scrubber
+  const sp2=lerp(.55,.96,eio(prog(t,1,8.4)));$('#tf').style.width=sp2*100+'%';$('#ph').style.left=sp2*100+'%';$('#evs').style.opacity=t>8.2?1:0;
+  // passenger
+  const ip=prog(t,2.6,3.3),ic=prog(t,10.6,11.2);const isl=$('#isl');const w=lerp(96,286,spring(ip)-eo(ic)*.55),h=lerp(27,84,spring(ip)-eo(ic)*.0);
+  const W=t<10.6?lerp(96,286,spring(ip)):lerp(286,190,eo(ic)),H=t<10.6?lerp(27,84,spring(ip)):lerp(84,34,eo(ic));
+  isl.style.width=W+'px';isl.style.height=H+'px';isl.style.marginLeft=-W/2+'px';isl.style.borderRadius=(t<10.6?lerp(20,28,ip):lerp(28,18,ic))+'px';
+  const isin=$('#isin');isin.style.opacity=prog(t,3,3.4)*(1-prog(t,10.6,10.8));
+  if($('#ism')){$('#ism').firstChild.textContent=t<6?4:t<9?3:2;$('#isp').style.width=lerp(20,80,prog(t,3,10.6))+'%';}
+  if(t>10.8){isin.style.opacity=prog(t,11,11.3);isin.style.padding='7px 14px';isin.innerHTML='<div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px"><span style="color:#3EE6FF">● 12</span><span>2 min</span></div>'}
+  else{isin.style.padding='';if(!isin.dataset.full){isin.dataset.full=isin.innerHTML}else if(isin.innerHTML!==isin.dataset.full)isin.innerHTML=isin.dataset.full}
+  const b1=along($('#pr1'),lerp(.05,.55,eio(prog(t,1,13))));$('#pb1').setAttribute('transform',`translate(${b1.x},${b1.y})`);
+  const b2=along($('#pr2'),lerp(.6,.95,prog(t,0,14)));$('#pb2').setAttribute('transform',`translate(${b2.x},${b2.y})`);
+  $('#c1').style.left=b1.x+'px';$('#c1').style.top=b1.y+'px';$('#c2').style.left=b2.x+'px';$('#c2').style.top=b2.y+'px';
+  $('#c1').lastChild.textContent=(t<6?4:t<9?3:2)+' min';
+  [$('#c1'),$('#c2')].forEach((c,i)=>{const p=back(prog(t,1.8+i*.2,2.3+i*.2));c.style.transform=`translate(-50%,-140%) scale(${p})`});
+  const slots=[0,1,2];const pos=eio(prog(t,6,6.6))+eio(prog(t,8.6,9.2))-2*eio(prog(t,11.6,12.3));
+  $('#car').style.transform=`translateX(${-pos*242}px)`;
+  $$('.card').forEach((c,i)=>{const d=Math.abs(i-pos);c.style.transform=`scale(${1-.08*Math.min(1,d)})`;c.style.opacity=1-.45*Math.min(1,d)});
+  // driver
+  const rp=t<9.2?eio(prog(t,1.4,9.2)):t<10.6?1:prog(t,10.6,14)*.12;
+  $('#ring').setAttribute('stroke-dashoffset',603*(1-rp));$('#ringg').setAttribute('stroke-dashoffset',603*(1-rp));
+  $('#dd').textContent=t<10.6?Math.round(380*(1-rp)/5)*5:(1.2-rp*.6).toFixed(1);$('#du').textContent=t<10.6?' m':' km';$('#dn').textContent=t<10.6?'to Sector 22 Market':'to Sector 17 Plaza';
+  const okp=prog(t,9.2,9.6)*(1-prog(t,10.3,10.6));$('#ok').style.opacity=okp;$('#ok').style.transform=`scale(${lerp(.6,1,back(prog(t,9.2,9.6)))})`;$('#rcm').style.opacity=1-okp;
+  $('#spd').textContent=t<8.4?32+Math.round(4*Math.sin(t*1.3)):t<10.4?Math.max(0,Math.round(32*(1-prog(t,8.4,9.2)))):Math.round(24*prog(t,10.4,12));
+  $('#stp').textContent=t<10.6?'4/14':'5/14';
+  $$('.part').forEach((d,i)=>{const a=i/18*Math.PI*2;const p=prog(t,9.2,10.2);const R=96+eo(p)*60;d.style.transform=`translate(${Math.cos(a)*R}px,${Math.sin(a)*R}px) scale(${1-p})`;d.style.opacity=p>0&&p<1?1:0});
+}
+</script></body></html>
